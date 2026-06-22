@@ -197,8 +197,8 @@ def create_dip(aip_dir, aip_uuid, output_dir, mets_type, dip_type):
 
     os.makedirs(to_zip_dir)
 
-    if dip_type != "avalon-manifest":
-        move_sub_doc(aip_dir, to_zip_dir)
+    #if dip_type != "avalon-manifest":
+    #    move_sub_doc(aip_dir, to_zip_dir)
 
     LOGGER.info("Moving METS file")
     aip_mets_file = f"{aip_dir}/data/METS.{aip_uuid}.xml"
@@ -547,6 +547,8 @@ if __name__ == "__main__":
     # The main function returns the DIP's path on success
     # or an int higher than 0 if it fails. The scrip will
     # always exit with an int, 0 on success.
+    # Added print(ret) to get path for /etc/archivematica/automation-tools/create_dip_script.sh
+    print(ret)
     if not isinstance(ret, int):
         ret = 0
 

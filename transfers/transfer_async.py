@@ -128,7 +128,7 @@ def _start_transfer(
         return None
     LOGGER.info("Starting with %s", target)
     # Get accession ID
-    accession = get_accession_id(target)
+    accession = get_accession_id(ts_location_uuid)
     LOGGER.info("Accession ID: %s", accession)
 
     try:
